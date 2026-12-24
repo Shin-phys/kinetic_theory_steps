@@ -176,7 +176,7 @@ function formulaHtml(f, active) {
     const on = active && f.cursor === name;
     const body = f[name].length ? line(f[name]) : (name === 'num' && f.frac && !on ? '1' : '');
     return `<button type="button" class="slot${on ? ' on' : ''}" data-do="cursor" data-arg="${name}"
-      aria-label="${name === 'num' ? (f.frac ? '分子' : '式') : '分母'}">${body}${on ? '<i class="caret"></i>' : ''}</button>`;
+      aria-label="${name === 'num' ? (f.frac ? '分子' : '式') : '分母'}"><span>${body}</span>${on ? '<i class="caret"></i>' : ''}</button>`;
   };
   return f.frac ? `<span class="frac big">${slot('num')}${slot('den')}</span>` : slot('num');
 }
@@ -213,7 +213,7 @@ function controls() {
       <span class="segments" role="group">${c.options.map(([x, name]) => `<button type="button" data-do="param" data-arg="${key}:${x}" aria-pressed="${sim.params[key] === x}">${name}</button>`).join('')}</span></div>`).join('');
 }
 
-function table() {
+function table(mark = true) {
   if (!st.rows.length) return '';
   const rows = [...st.rows];
   if (!step.keepAll) {
@@ -221,7 +221,7 @@ function table() {
     rows.sort((a, b) => keys.map((k) => a[k] - b[k]).find((d) => d) ?? 0);
   }
   return `<div class="table"><table><thead><tr>${step.columns.map(([name]) => `<th>${name}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map((r) => `<tr class="${r === st.lastRow ? 'new' : ''}">${step.columns.map(([, show]) => `<td>${show(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    <tbody>${rows.map((r) => `<tr class="${mark && r === st.lastRow ? 'new' : ''}">${step.columns.map(([, show]) => `<td>${show(r)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 }
 
 function operatePanel() {
@@ -263,6 +263,7 @@ function buildPanel() {
   } else if (misses === 2) note = `<div class="message hint"><p>${build.hint}</p></div>`;
   else if (message) note = `<div class="message"><p>${message.text}</p></div>`;
   return `${heading()}${phases()}
+    <div class="recall"><p>はかった結果</p>${table(false)}</div>
     <p class="lead">${build.lead}</p>
     ${build.figure === 'momentum' ? momentumFigure() : ''}
     <div class="formula"><span class="lhs">${build.lhs}</span><span class="rhs">${formulaHtml(st.formula, true)}</span></div>
