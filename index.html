@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>組み立てる気体分子運動論</title>
+  <meta name="description" content="分子が壁にぶつかる様子を操作しながら、自分の手で式を組み立てて、気体の圧力と温度の正体にたどり着くステップ学習アプリ（高校物理）">
+  <meta name="theme-color" content="#12202f">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>組み立てる気体分子運動論</h1>
+    <nav id="nav" aria-label="ステップ"></nav>
+  </header>
+  <main>
+    <section class="stage" aria-label="シミュレーション">
+      <canvas id="box" role="img" aria-label="箱の中を動く分子"></canvas>
+      <canvas id="graph" role="img" aria-label="測定結果のグラフ" hidden></canvas>
+    </section>
+    <section id="panel" class="panel" aria-live="polite"></section>
+    <section id="shelf" class="shelf" aria-label="これまでの式"></section>
+  </main>
+  <noscript>このアプリを使うには、JavaScript を有効にしてください。</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
