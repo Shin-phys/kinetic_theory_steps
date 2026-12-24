@@ -119,7 +119,7 @@ export function createBoxView(canvas) {
     const right = w - 26;
     const px = (w - 52) / 2; // 1 m あたりの長さ
     const left = right - L * px;
-    const top = s.once ? 66 : 40;
+    const top = s.once ? 66 : h < 150 ? 12 : 40; // 式を組む画面では図が低いので、上の余白をつめる
     const bottom = h - 36;
     const mid = (top + bottom) / 2;
     const r = 11;
